@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Görev Başlangıcı: Samir İçin Yol Haritası</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+    <style>
+        :root {
+            --bg-dark: #111827; /* gray-900 */
+            --bg-light-dark: #1F2937; /* gray-800 */
+            --accent-gold: #F59E0B; /* amber-500 */
+            --text-light: #F3F4F6; /* gray-200 */
+            --text-dark: #9CA3AF; /* gray-400 */
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+        }
+        header {
+            transition: background-color 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+        header.scrolled {
+            background-color: rgba(17, 24, 39, 0.85); /* bg-gray-900/85 */
+            backdrop-filter: blur(10px);
+            --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+        }
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100;
+            transform: translateX(-50%) translateY(-50%);
+            filter: brightness(0.5);
+        }
+        .section-title {
+            @apply text-4xl md:text-5xl font-bold uppercase tracking-wider text-white mb-4 text-center;
+        }
+        .section-subtitle {
+            @apply text-lg text-gray-400 mb-12 text-center max-w-3xl mx-auto;
+        }
+        .nav-link {
+            @apply relative px-3 py-2 text-gray-300 font-medium rounded-md transition-colors duration-300 hover:text-amber-400;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 60%;
+        }
+        .glass-card {
+            @apply bg-gray-800/60 backdrop-blur-md border border-gray-700 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300;
+        }
+        .hud-timeline-item {
+            @apply relative pl-12 pb-12 group;
+        }
+        .hud-timeline-item:last-child {
+            @apply pb-0;
+        }
+        .hud-timeline-item::before {
+            content: '';
+            @apply absolute top-1 left-4 w-px h-full bg-gray-700;
+        }
+        .hud-timeline-icon {
+            @apply absolute top-0 left-0 h-9 w-9 rounded-full bg-gray-900 border-2 border-amber-500 flex items-center justify-center transition-all duration-300 group-hover:bg-amber-500 group-hover:shadow-[0_0_15px_rgba(245,158,11,0.7)];
+        }
+         .hud-timeline-icon svg {
+            @apply text-amber-500 transition-colors duration-300 group-hover:text-gray-900;
+         }
+
+        .tab-button.active {
+            @apply bg-amber-500 text-gray-900 shadow-lg;
+        }
+        .animated-section {
+            opacity: 0;
+            transition: opacity 1s, transform 1s;
+            transform: translateY(50px);
+        }
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .cta-button {
+            @apply inline-block bg-amber-500 text-gray-900 font-bold uppercase tracking-wider px-8 py-3 rounded-md hover:bg-amber-400 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-amber-500/50;
+        }
+
+    </style>
+</head>
+<body class="text-gray-300">
+
+    <!-- Header & Navigation -->
+    <header id="main-header" class="bg-transparent fixed top-0 w-full z-50 py-4">
+        <nav class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white tracking-wider flex items-center gap-2 uppercase">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>Görev Merkezi</span>
+            </a>
+            <div class="hidden md:flex space-x-2">
+                <a href="#giris" class="nav-link">Brifing</a>
+                <a href="#vatandaslik" class="nav-link">İlk Adım</a>
+                <a href="#surec" class="nav-link">Görev Akışı</a>
+                <a href="#hazirlik" class="nav-link">Teçhizat</a>
+                <a href="#strateji" class="nav-link">Strateji</a>
+                <a href="#sss" class="nav-link">S.S.S.</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/90">
+             <a href="#giris" class="block py-3 px-4 text-sm text-white hover:bg-gray-800">Brifing</a>
+             <a href="#vatandaslik" class="block py-3 px-4 text-sm text-white hover:bg-gray-800">İlk Adım</a>
+            <a href="#surec" class="block py-3 px-4 text-sm text-white hover:bg-gray-800">Görev Akışı</a>
+            <a href="#hazirlik" class="block py-3 px-4 text-sm text-white hover:bg-gray-800">Teçhizat</a>
+            <a href="#strateji" class="block py-3 px-4 text-sm text-white hover:bg-gray-800">Strateji</a>
+            <a href="#sss" class="block py-3 px-4 text-sm text-white hover:bg-gray-800">S.S.S.</a>
+        </div>
+    </header>
+
+    <!-- Ana Bölüm -->
+    <main>
+        <!-- Hero Section -->
+        <section id="giris" class="hero-section text-white">
+            <video autoplay muted loop id="hero-video">
+                 <source src="https://assets.mixkit.co/videos/preview/mixkit-group-of-soldiers-walking-in-the-desert-25505-large.mp4" type="video/mp4">
+            </video>
+            <div class="container mx-auto px-6 z-10">
+                <div class="max-w-3xl">
+                    <h1 class="text-5xl md:text-7xl font-bold uppercase tracking-wider animate__animated animate__fadeInLeft">GÖREV: SAMİR</h1>
+                    <p class="text-lg md:text-xl text-gray-300 mt-4 mb-8 animate__animated animate__fadeInLeft animate__delay-1s">Bu onurlu göreve giden yolun ilk ve en önemli adımı olan Türk Vatandaşlığı ve sonrası için stratejik yol haritan.</p>
+                    <a href="#vatandaslik" class="cta-button animate__animated animate__fadeInUp animate__delay-2s">İLK ADIMI ÖĞREN</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vatandaşlık Section -->
+        <section id="vatandaslik" class="py-24 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">EN KRİTİK ADIM: TÜRK VATANDAŞLIĞI</h2>
+                <p class="section-subtitle">Türk Silahlı Kuvvetleri'nde görev almak, şanlı üniformayı giymek bir onurdur. Türkiye Cumhuriyeti kanunlarına göre bu onura erişmek için ilk ve en temel şart, **Türk vatandaşı olmaktır**.</p>
+                <div class="max-w-4xl mx-auto glass-card p-8 border-t-4 border-amber-500">
+                    <div class="flex items-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                        <h3 class="text-2xl font-bold text-white ml-3 uppercase">YASAL GEREKLİLİK</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">Türkiye'de sahip olduğun oturma izni, sana burada yasal olarak yaşama, çalışma ve eğitim alma hakkı tanır. Ancak TSK'ya katılım için bu yeterli değildir. TSK Personel Kanunu ve ilgili mevzuatlar, Kuvvetlerde görev alacak tüm personelin (subay, astsubay, uzman erbaş, sözleşmeli er) istisnasız olarak Türk vatandaşı olmasını şart koşar.</p>
+                    <p class="text-gray-300 font-semibold">Bu nedenle, hedefin için atman gereken ilk adım, Türk vatandaşlığına geçiş sürecini araştırmak ve başlatmaktır.</p>
+                    <div class="mt-6">
+                         <h4 class="text-xl font-bold text-amber-400 uppercase">Resmi Bilgi Kaynakları</h4>
+                         <p class="text-gray-400 mt-1 mb-3">Vatandaşlık başvuru şartları ve süreçleri hakkında en doğru bilgiyi aşağıdaki resmi kurumlardan alabilirsin:</p>
+                        <a href="https://www.goc.gov.tr/" target="_blank" class="inline-block p-3 bg-gray-800/50 rounded-lg hover:bg-amber-900/50 transition-colors mr-2">T.C. İçişleri Bakanlığı Göç İdaresi Başkanlığı</a>
+                        <a href="https://www.nvi.gov.tr/vatandaslik" target="_blank" class="inline-block p-3 bg-gray-800/50 rounded-lg hover:bg-amber-900/50 transition-colors">Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü</a>
+                    </div>
+                </div>
+                 <p class="text-center mt-12 text-gray-400"><strong>Unutma Samir, bu uzun bir yol olabilir. Sabır ve kararlılıkla bu ilk adımı aştıktan sonra, aşağıdaki görevler için hazırlanmaya başlayabilirsin.</strong></p>
+            </div>
+        </section>
+        
+        <!-- Süreç Section (Timeline) -->
+        <section id="surec" class="py-24 bg-gray-900 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">VATANDAŞLIK SONRASI GÖREV AKIŞI</h2>
+                <p class="section-subtitle">Türk vatandaşı olduktan sonra operasyona katılabilmek için tamamlaman gereken 5 kritik aşama var.</p>
+                <div class="max-w-3xl mx-auto">
+                    <div class="hud-timeline-item">
+                        <div class="hud-timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></div>
+                        <div class="ml-4"><h3 class="text-xl font-bold text-amber-400 uppercase">Aşama 1: Sinyal & Başvuru</h3><p class="text-gray-400 mt-1">MSB ve Jandarma'dan gelen sinyalleri (ilanları) takip et ve e-Devlet üzerinden görev talebini ilet.</p></div>
+                    </div>
+                     <div class="hud-timeline-item">
+                        <div class="hud-timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 0h-4m4 0l-5-5" /></svg></div>
+                        <div class="ml-4"><h3 class="text-xl font-bold text-amber-400 uppercase">Aşama 2: Fiziksel Tarama</h3><p class="text-gray-400 mt-1">Operasyon için gerekli minimum fiziksel standartlara (boy-kilo) uygunluğun kontrol edilir.</p></div>
+                    </div>
+                    <div class="hud-timeline-item">
+                        <div class="hud-timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg></div>
+                        <div class="ml-4"><h3 class="text-xl font-bold text-amber-400 uppercase">Aşama 3: Performans Testi (FYT)</h3><p class="text-gray-400 mt-1"><strong>EN KRİTİK GÖREV!</strong> Güç, dayanıklılık ve hız limitlerin test edilir. Yüksek skor, elitler arasına girmeni sağlar.</p></div>
+                    </div>
+                    <div class="hud-timeline-item">
+                        <div class="hud-timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V7a2 2 0 012-2h2.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V8z" /></svg></div>
+                        <div class="ml-4"><h3 class="text-xl font-bold text-amber-400 uppercase">Aşama 4: Taktik Mülakat</h3><p class="text-gray-400 mt-1">Zihinsel hazırlığın, kararlılığın ve göreve olan bağlılığın komuta kademesi tarafından değerlendirilir.</p></div>
+                    </div>
+                    <div class="hud-timeline-item">
+                        <div class="hud-timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                        <div class="ml-4"><h3 class="text-xl font-bold text-amber-400 uppercase">Aşama 5: Onay & Güvenlik</h3><p class="text-gray-400 mt-1">"Göreve Elverişlidir" raporu ve başarılı güvenlik soruşturması ile operasyona katılımın kesinleşir.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hazırlık Planı Section -->
+        <section id="hazirlik" class="py-24 animated-section">
+            <div class="container mx-auto px-6">
+                 <h2 class="section-title">TEÇHİZAT: GÖREV HAZIRLIĞI</h2>
+                 <p class="section-subtitle">Vatandaşlık hedefine ilerlerken bir yandan da vücudunu ve zihnini en üst seviyeye çıkar.</p>
+                 <div class="grid lg:grid-cols-5 gap-8 items-start">
+                    <!-- Tabs -->
+                    <div class="lg:col-span-3">
+                        <div class="mb-4 flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 p-1 bg-gray-900 rounded-xl justify-center">
+                            <button class="tab-button w-full text-center px-4 py-2 rounded-lg transition-colors duration-300 active" data-tab="fizik">FİZİKSEL KONDİSYON</button>
+                            <button class="tab-button w-full text-center px-4 py-2 rounded-lg transition-colors duration-300" data-tab="kpss">ZİHİNSEL DAYANIKLILIK</button>
+                            <button class="tab-button w-full text-center px-4 py-2 rounded-lg transition-colors duration-300" data-tab="mulakat">TAKTİKSEL BİLGİ</button>
+                        </div>
+                        <div class="glass-card p-6 md:p-8">
+                           <div class="tab-content" id="fizik"><h3 class="text-2xl font-bold text-amber-400 mb-4">HAFTALIK ANTRENMAN PLANI</h3><p class="mb-4 text-gray-400">Vücudun, en önemli silahındır. Bu programla limitlerini zorla.</p>
+                                <ul class="space-y-2 text-sm"><li class="p-3 bg-gray-800/50 rounded-lg"><b>Pzt/Cuma:</b> Güç (4x Maks. Şınav, 4x Maks. Mekik, Barfiks)</li><li class="p-3 bg-gray-800/50 rounded-lg"><b>Salı/Per:</b> Kardiyo (30 dk tempolu koşu veya HIIT)</li><li class="p-3 bg-gray-800/50 rounded-lg"><b>Çarşamba:</b> Hız (400m x 5 sprint, aralarda dinlenerek)</li><li class="p-3 bg-gray-800/50 rounded-lg"><b>H.Sonu:</b> Aktif Dinlenme (Yüzme, yürüyüş)</li></ul>
+                            </div>
+                           <div class="tab-content hidden" id="kpss"><h3 class="text-2xl font-bold text-amber-400 mb-4">KPSS: BİLGİ ÜSTÜNLÜĞÜ</h3><p class="mb-4 text-gray-400">Hedef 60+ puan. Zayıf noktalarını güçlendir, güçlü yanlarınla zafere ulaş.</p>
+                                <ul class="space-y-3"><li><a href="https://www.youtube.com/@benimhocam" target="_blank" class="p-3 bg-gray-800/50 rounded-lg block hover:bg-amber-900/50 transition-colors"><b>Tarih/Coğrafya:</b> Benim Hocam ile taktiksel tekrar yap.</a></li><li><a href="https://www.youtube.com/@Ramazaanyetgin" target="_blank" class="p-3 bg-gray-800/50 rounded-lg block hover:bg-amber-900/50 transition-colors"><b>Tarih Derinliği:</b> Ramazan Yetgin ile kilit bilgileri öğren.</a></li></ul>
+                            </div>
+                           <div class="tab-content hidden" id="mulakat"><h3 class="text-2xl font-bold text-amber-400 mb-4">MÜLAKAT SİMÜLASYONU</h3><p class="mb-4 text-gray-400">Soğukkanlılık ve net cevaplar görevin anahtarıdır. Bu sorulara zihninde hazır ol:</p>
+                               <ol class="list-decimal list-inside space-y-2 text-gray-300"><li>"Bize kendinden bahset." (Kısa, net, özgüvenli)</li><li>"Neden bu görevi istiyorsun?" (Vatan sevgisi, onur, hizmet)</li><li>"Liderlik senin için ne ifade ediyor?" (Sorumluluk, örnek olmak)</li><li>"Atatürk'ün 'Yurtta sulh, cihanda sulh' sözünü açıkla."</li></ol>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- FYT Puan Hesaplayıcı -->
+                    <div class="glass-card p-8 lg:col-span-2 sticky top-24">
+                        <h3 class="text-2xl font-bold text-center mb-6 uppercase text-amber-400">FYT Puan Simülatörü</h3>
+                        <div class="space-y-4">
+                            <div><label for="mekik" class="block text-sm font-medium text-gray-400">Mekik (1 DK)</label><input type="number" id="mekik" class="mt-1 block w-full bg-gray-900/70 border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-amber-500 focus:border-amber-500"></div>
+                            <div><label for="sinav" class="block text-sm font-medium text-gray-400">Şınav (1 DK)</label><input type="number" id="sinav" class="mt-1 block w-full bg-gray-900/70 border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-amber-500 focus:border-amber-500"></div>
+                            <div><label for="kosu" class="block text-sm font-medium text-gray-400">400m Koşu (SN)</label><input type="number" id="kosu" class="mt-1 block w-full bg-gray-900/70 border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-amber-500 focus:border-amber-500"></div>
+                            <button id="calculateFytBtn" class="w-full cta-button">PERFORMANSI ÖLÇ</button>
+                        </div>
+                        <div id="fytResult" class="mt-6 text-center p-4 rounded-lg text-lg font-semibold hidden"></div>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Strateji Section -->
+        <section id="strateji" class="py-24 bg-gray-900 animated-section">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">KRİTİK İSTİHBARAT: KPSS & FİZİKSEL GÜÇ DENGESİ</h2>
+                <p class="section-subtitle">Bu iki unsur, göreve kabul edilmendeki en önemli faktörlerdir. Birini diğerine feda edemezsin. İşte neden:</p>
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <!-- Fiziksel Güç Kartı -->
+                    <div class="glass-card p-8 border-t-4 border-amber-500">
+                        <div class="flex items-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            <h3 class="text-2xl font-bold text-white ml-3 uppercase">Fiziksel Güç: Anahtar</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Bu, görevin kapısını açan anahtardır. Fiziksel yeterlilik testini (FYT) geçemezsen, diğer başarılarının hiçbir önemi kalmaz.</p>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start"><span class="text-amber-400 font-bold mr-2">&#10003;</span><span>Bu bir <strong>ELEME FAKTÖRÜDÜR</strong>. Başarısızlık, görevin anında iptal olması demektir.</span></li>
+                            <li class="flex items-start"><span class="text-amber-400 font-bold mr-2">&#10003;</span><span>Yüksek puan alman, mülakatta sana özgüven ve komutanlar gözünde pozitif bir imaj kazandırır.</span></li>
+                        </ul>
+                    </div>
+                    <!-- KPSS Puanı Kartı -->
+                    <div class="glass-card p-8 border-t-4 border-amber-500">
+                        <div class="flex items-center mb-4">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                            <h3 class="text-2xl font-bold text-white ml-3 uppercase">KPSS Puanı: Rütbe</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Bu, binlerce kişi arasından sıyrılmanı sağlayan rütbendir. Fiziksel testi geçen herkesle eşit başlarsın, seni öne taşıyacak olan budur.</p>
+                         <ul class="space-y-2 text-sm">
+                            <li class="flex items-start"><span class="text-amber-400 font-bold mr-2">&#10003;</span><span>Bu bir <strong>SIRALAMA FAKTÖRÜDÜR</strong>. Kontenjana girip giremeyeceğini büyük ölçüde bu puan belirler.</span></li>
+                            <li class="flex items-start"><span class="text-amber-400 font-bold mr-2">&#10003;</span><span>Özellikle Jandarma gibi kurumlarda KPSS'siz başvuru genellikle mümkün değildir. Bu puan, o kapının ikinci anahtarıdır.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                 <div class="mt-10 max-w-5xl mx-auto p-6 bg-amber-900/50 border border-amber-500 rounded-lg text-center">
+                    <h4 class="text-xl font-bold text-amber-300 uppercase">Sonuç: Stratejik Direktif</h4>
+                    <p class="mt-2 text-gray-300">Tek başına ne fiziksel güç ne de KPSS puanı yeterlidir. Fiziksel güç seni mülakata sokar, KPSS puanı ise asil listeye. İki cephede de savaşmalı, ikisine de hazırlanmalısın.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivasyon Section -->
+        <section id="motivasyon" class="py-24 bg-black animated-section">
+            <div class="container mx-auto px-6 text-center">
+                 <div class="max-w-3xl mx-auto">
+                    <h2 class="text-4xl font-bold text-white uppercase mb-2">GÖREV YEMİNİ</h2>
+                    <div class="w-24 h-1 bg-amber-500 mx-auto mb-6"></div>
+                    <blockquote class="text-xl md:text-2xl italic text-gray-300">
+                        "Ordular, ilk hedefiniz Akdeniz'dir. İleri!"
+                    </blockquote>
+                    <cite class="block font-bold text-lg mt-4 not-italic text-amber-400">— Başkomutan Mustafa Kemal Atatürk</cite>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SSS Section -->
+        <section id="sss" class="py-24 animated-section">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="section-title">STRATEJİK SORULAR</h2>
+                <p class="section-subtitle">Operasyon öncesi aklına takılabilecek kritik sorular ve cevapları.</p>
+                <div class="space-y-4">
+                     <div class="glass-card"><details class="p-6"><summary class="font-bold text-lg cursor-pointer text-amber-400">Oturma izni ile TSK'ya katılabilir miyim?</summary><p class="mt-3 text-gray-400">Hayır. Türkiye Cumhuriyeti kanunları uyarınca, Türk Silahlı Kuvvetleri'nde görev alabilmek için <strong class="text-white">Türk vatandaşı olmak zorunludur.</strong> Oturma izni bu şartı sağlamaz. İlk hedefin vatandaşlık sürecini tamamlamak olmalıdır.</p></details></div>
+                    <div class="glass-card"><details class="p-6"><summary class="font-bold text-lg cursor-pointer text-amber-400">Vatandaş olduktan sonra yaş sınırı sorun olur mu?</summary><p class="mt-3 text-gray-400">Evet, bu çok önemli bir detay. Uzman erbaşlık için genellikle başvurulan yılın Ocak ayı itibarıyla 27 yaşını, sözleşmeli erlik için ise 25 yaşını doldurmamış olmak gerekir. Vatandaşlık sürecinin uzunluğunu göz önünde bulundurarak bu yaş sınırlarına dikkat etmelisin.</p></details></div>
+                    <div class="glass-card"><details class="p-6"><summary class="font-bold text-lg cursor-pointer text-amber-400">KPSS'ye Türk vatandaşı olmadan girebilir miyim?</summary><p class="mt-3 text-gray-400">Hayır. KPSS'ye (Kamu Personeli Seçme Sınavı) girebilmek için de Türk vatandaşı olma şartı bulunmaktadır. Bu nedenle hem fiziksel hem de zihinsel hazırlıklarını vatandaşlık sürecinle paralel olarak yürütmelisin.</p></details></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-bold text-lg text-white">Samir, görev başlıyor.</p>
+            <p class="mt-2 text-sm">"Başarının büyüklüğü, inancının büyüklüğü kadardır."</p>
+            <div class="mt-4 border-t border-gray-800 pt-4"><p class="text-xs text-gray-500">Bu brifing, bir dostun tarafından senin hedefin için hazırlandı.</p></div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Header Scroll Effect
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled','py-3');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.remove('scrolled','py-3');
+                    header.classList.add('py-4');
+                }
+            });
+
+            // Countdown Timer (Removed)
+
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.add('hidden'));
+                    button.classList.add('active');
+                    const tabContent = document.getElementById(button.getAttribute('data-tab'));
+                    tabContent.classList.remove('hidden');
+                    tabContent.classList.add('animate__animated', 'animate__fadeIn');
+                    tabContent.addEventListener('animationend', () => { tabContent.classList.remove('animate__animated', 'animate__fadeIn'); }, { once: true });
+                });
+            });
+
+            // FYT Puan Hesaplayıcı
+            const calculateFytBtn = document.getElementById('calculateFytBtn');
+            calculateFytBtn.addEventListener('click', () => {
+                const mekik = parseInt(document.getElementById('mekik').value) || 0;
+                const sinav = parseInt(document.getElementById('sinav').value) || 0;
+                const kosu = parseInt(document.getElementById('kosu').value) || 0;
+                const resultDiv = document.getElementById('fytResult');
+
+                const getMekikScore = (val) => val >= 45 ? 100 : (val <= 20 ? 0 : Math.round(((val - 20) / 25) * 100));
+                const getSinavScore = (val) => val >= 35 ? 100 : (val <= 10 ? 0 : Math.round(((val - 10) / 25) * 100));
+                const getKosuScore = (val) => val <= 65 ? 100 : (val >= 90 ? 0 : Math.round((1 - (val - 65) / 25) * 100));
+                const mekikScore = getMekikScore(mekik);
+                const sinavScore = getSinavScore(sinav);
+                const kosuScore = getKosuScore(kosu);
+                const totalScore = Math.round((mekikScore + sinavScore + kosuScore) / 3);
+                
+                let message = `<div class="text-left text-sm"><p>Mekik Puanı: <strong>${mekikScore}</strong></p><p>Şınav Puanı: <strong>${sinavScore}</strong></p><p>Koşu Puanı: <strong>${kosuScore}</strong></p><hr class="my-2 border-gray-600"><p class="text-center font-bold text-xl text-amber-400">TOPLAM PUAN: ${totalScore}</p></div>`;
+                let statusClass = '';
+                if(totalScore >= 80) {
+                    message += '<p class="mt-2 text-xs text-center text-green-400">SONUÇ: GÖREVE HAZIR</p>';
+                    statusClass = 'border border-green-500';
+                } else if (totalScore >= 60) {
+                    message += '<p class="mt-2 text-xs text-center text-yellow-400">SONUÇ: GELİŞTİRİLMELİ</p>';
+                    statusClass = 'border border-yellow-500';
+                } else {
+                    message += '<p class="mt-2 text-xs text-center text-red-400">SONUÇ: YETERSİZ</p>';
+                    statusClass = 'border border-red-500';
+                }
+                resultDiv.innerHTML = message;
+                resultDiv.className = `mt-6 p-4 rounded-lg bg-gray-900/50 ${statusClass}`;
+                resultDiv.classList.remove('hidden');
+            });
+
+             // Scroll Animations
+            const animatedSections = document.querySelectorAll('.animated-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+            animatedSections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+
